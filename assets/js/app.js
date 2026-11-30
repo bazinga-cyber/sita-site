@@ -95,7 +95,11 @@
       ];
       const wa = "https://wa.me/" + DATA.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
       px("InitiateCheckout", { content_ids: [id], content_type: "product", num_items: qty, value: p.price * qty, currency: "DZD" });
-      window.open(wa, "_blank", "noopener");
+      waOrder.href = wa;
+      waOrder.target = "_blank";
+      waOrder.rel = "noopener";
+      const w = window.open(wa, "_blank", "noopener");
+      if (!w) window.location.href = wa;
       return;
     }
 
