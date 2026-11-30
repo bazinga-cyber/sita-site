@@ -11,6 +11,12 @@
     currency: "دج", freeShippingFrom: 2500, shippingFee: 400,
   };
   const BASE_PATH = document.body.dataset.base || "";
+  const productOf = (id) => {
+    const p = DATA.products;
+    if (!p) return null;
+    if (Array.isArray(p)) return p.find((x) => x.slug === id) || null;
+    return p[id] || null;
+  };
   const CART_KEY = "sita_cart_v1";
   const ORDER_KEY = "sita_orders_v1";
 
